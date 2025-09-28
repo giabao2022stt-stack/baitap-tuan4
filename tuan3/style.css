@@ -1,0 +1,103 @@
+/* Reset cơ bản */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+/* Header */
+.header {
+  background: #0099cc;
+  padding: 10px;
+  color: white;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.header h1 {
+  font-size: 28px;
+}
+.nav {
+  list-style: none;
+  display: flex;
+  gap: 20px;
+}
+.nav li a {
+  text-decoration: none;
+  color: white;
+  font-weight: bold;
+}
+.nav li a:hover {
+  text-decoration: underline;
+}
+
+/* Main layout */
+.main {
+  display: flex;
+  justify-content: space-between;
+  padding: 20px;
+  background: linear-gradient(to right, #ccefff, #99ccff);
+}
+
+/* Form box */
+.form-box {
+  width: 50%;
+}
+.form-box h2 {
+  color: darkblue;
+  margin-bottom: 10px;
+}
+.form-box form {
+  display: flex;
+  flex-direction: column;
+}
+.form-box label {
+  margin-top: 10px;
+  font-weight: bold;
+}
+.form-box input, 
+.form-box textarea {
+  padding: 8px;
+  margin-top: 5px;
+  border: 1px solid #aaa;
+  border-radius: 4px;
+}
+.form-box button {
+  margin-top: 15px;
+  padding: 10px;
+  border: none;
+  background: #0066cc;
+  color: white;
+  border-radius: 4px;
+  cursor: pointer;
+}
+.form-box button:hover {
+  background: #004080;
+}
+
+/* Image box */
+.image-box {
+  width: 40%;
+  text-align: center;
+}
+.image-box img {
+  max-width: 100%;
+  border: 3px solid #fff;
+  border-radius: 6px;
+}
+.quote {
+  margin-top: 10px;
+  font-size: 18px;
+  color: darkblue;
+}
+
+/* Footer */
+.footer {
+  text-align: center;
+  padding: 15px;
+  background: #0099cc;
+  color: white;
+  margin-top: 20px;
+  font-size: 14px;
+}

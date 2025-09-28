@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EXAMPLE CAFE MENU - Full Layout with Left Menu</title>
+    
+    <style>
+        /* ================================================= */
+        /* GLOBAL STYLES */
+        /* ================================================= */
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .container {
+            max-width: 1000px; /* Tăng chiều rộng để chứa 3 cột */
+            margin: 0 auto;
+            background-color: #ffffff;
+            border: 1px solid #dcdcdc; /* Border nhẹ hơn */
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            padding: 20px;
+        }
+
+        /* Header và Tiêu đề */
+        header h1 {
+            font-family: 'Times New Roman', serif;
+            font-size: 2.5em; /* Lớn hơn */
+            color: #8B0000;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        /* ================================================= */
+        /* TOP NAVIGATION (Tabs) */
+        /* ================================================= */
+        .top-nav {
+            display: flex; /* CSS Layout */
+            justify-content: center;
+            align-items: center; /* Căn giữa theo chiều dọc */
+            background-color: #e0b0b0; /* Màu hồng nhạt như trong ảnh */
+            padding: 5px 10px;
+            margin-bottom: 15px;
+            border: 1px solid #d29d9d;
+            position: relative; /* Cho icon Home */
+        }
+        .top-nav a {
+            padding: 5px 12px;
+            text-decoration: none;
+            color: white; /* Chữ trắng */
+            font-weight: bold;
+            font-size: 0.9em;
+            margin: 0 5px;
+            transition: background-color 0.3s;
+        }
+        .top-nav a:hover, .top-nav a.active {
+            background-color: #8B0000; /* Màu đỏ sẫm khi hover/active */
+            border-radius: 3px;
+        }
+        .top-nav .home-icon {
+            font-size: 1.2em; /* Kích thước icon Home */
+            margin-right: 15px;
+            color: white;
+        }
+        .top-nav .search-bar {
+            margin-left: auto; /* Đẩy thanh tìm kiếm sang phải */
+            display: flex;
+            align-items: center;
+        }
+        .top-nav .search-bar input[type="text"] {
+            padding: 4px 8px;
+            border: 1px solid #ccc;
+            border-radius: 3px;
+            font-size: 0.85em;
+        }
+        .top-nav .search-bar button {
+            background-color: #8B0000;
+            color: white;
+            border: none;
+            padding: 4px 10px;
+            border-radius: 3px;
+            margin-left: 5px;
+            cursor: pointer;
+            font-size: 0.85em;
+        }
+
+        /* ================================================= */
+        /* MAIN CONTENT LAYOUT (3 columns) */
+        /* ================================================= */
+        .content-area {
+            display: flex;
+            gap: 20px; /* Khoảng cách giữa các cột */
+            text-align: left;
+        }
+
+        /* ================================================= */
+        /* LEFT MENU (Side Navigation) */
+        /* ================================================= */
+        .left-menu {
+            flex: 1; /* Chiếm 1 phần (khoảng 1/4 - 1/5) */
+            background-color: #f9e9e9; /* Màu hồng nhạt */
+            border: 1px solid #e0c8c8;
+            padding: 15px;
+            min-width: 150px; /* Đảm bảo chiều rộng tối thiểu */
+        }
+        .left-menu ul {
+            list-style-type: none;
+            padding: 0;
+            margin: 0;
+        }
+        .left-menu li {
+            margin-bottom: 8px;
+        }
+        .left-menu a {
+            display: block;
+            padding: 8px 10px;
+            background-color: #f0dcdc; /* Nền cho mỗi mục */
+            color: #8B0000;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 3px;
+            transition: background-color 0.3s, color 0.3s;
+            font-size: 0.9em;
+        }
+        .left-menu a:hover {
+            background-color: #8B0000;
+            color: white;
+        }
+        .left-menu .order-button {
+            background-color: #8B0000;
+            color: white;
+            text-align: center;
+            padding: 10px;
+            margin-top: 20px;
+            border-radius: 5px;
+            font-size: 1em;
+        }
+
+        /* ================================================= */
+        /* CENTRAL CONTENT (Menu Items & Form) */
+        /* ================================================= */
+        .center-content {
+            flex: 3; /* Chiếm 3 phần (khoảng 1/2) */
+            padding: 0 10px; /* Padding ngang để tránh dính sát */
+        }
+
+        .center-content h2.section-title {
+            background-color: #e0b0b0; /* Màu hồng nhạt */
+            color: #8B0000;
+            text-align: center;
+            padding: 8px 0;
+            margin-bottom: 15px;
+            font-size: 1.8em;
+            font-family: 'Times New Roman', serif;
+            border: 1px solid #d29d9d;
+        }
+        
+        .menu-list-container {
+            background-color: #fcf8e3; /* Màu vàng nhạt cho cả khối menu list */
+            border: 1px solid #f5e0a9;
+            padding: 15px;
+            margin-bottom: 20px;
+            position: relative; /* Cho ảnh oval */
+        }
+        
+        .menu-list-container .slogan {
+            text-align: center;
+            font-style: italic;
+            color: #666;
+            margin-bottom: 15px;
+            font-size: 0.9em;
+        }
+
+        .menu-section {
+            padding: 0; /* Padding đã có ở container lớn */
+            margin-bottom: 15px;
+        }
+        .menu-section h3 { /* Thay h2 bằng h3 cho các mục con */
+            color: #8B0000;
+            font-size: 1.4em;
+            border-bottom: 1px solid #8B0000;
+            padding-bottom: 5px;
+            margin-top: 0;
+            margin-bottom: 10px;
+        }
+        .menu-section ul {
+            list-style-type: disc; /* Kiểu dấu chấm tròn */
+            padding-left: 20px;
+            margin: 10px 0;
+        }
+        .menu-section li {
+            line-height: 1.6;
+            font-size: 0.95em;
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 5px;
+        }
+        .menu-section li span.price {
+            font-weight: bold;
+            color: #8B0000;
+        }
+        .menu-section li:nth-child(3) { 
+            color: #8B0000;
+            font-weight: bold;
+        }
+        .back-link {
+            color: #8B0000;
+            text-decoration: none;
+            font-weight: bold;
+            margin-top: 10px;
+            display: block;
+            text-align: right;
+            font-size: 0.8em;
+        }
+
+        /* Ảnh oval bên trái menu */
+        .oval-image {
+            position: absolute; /* CSS Position */
+            left: -80px; /* Điều chỉnh vị trí ra ngoài lề trái */
+            top: 25%; /* Căn theo chiều dọc */
+            width: 150px; /* Kích thước ảnh */
+            height: 100px;
+            border-radius: 50%; /* Tạo hình oval/tròn */
+            overflow: hidden; /* Cắt ảnh theo hình oval */
+            border: 2px solid white; /* Viền trắng */
+            box-shadow: 0 0 5px rgba(0,0,0,0.3);
+            background-color: #ccc; /* Màu nền nếu ảnh không load */
+            background-image: url('./Hinhanh/HìnhMèo.jpg'); /* Ảnh ví dụ */
+            background-size: cover;
+            background-position: center;
+        }
+
+        /* Registration Form */
+        .registration-form {
+            background-color: #f0e6e6; /* Màu hồng nhạt */
+            padding: 20px;
+            border: 1px solid #c9a7a7;
+            margin-top: 20px;
+        }
+        .registration-form h2 {
+            text-align: center;
+            color: #8B0000;
+            border-bottom: 1px solid #8B0000;
+            padding-bottom: 10px;
+            margin-bottom: 15px;
+        }
+        .form-group {
+            margin-bottom: 10px;
+            display: flex;
+            gap: 10px;
+        }
+        .form-group > div { /* Để các input có thể nằm cạnh nhau */
+            flex: 1;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-size: 0.9em;
+            color: #444;
+        }
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ccc;
+            box-sizing: border-box;
+            font-size: 0.9em;
+        }
+        .form-group.full-width {
+            display: block;
+            flex-direction: column; /* Đảm bảo chiếm hết chiều rộng */
+        }
+        .form-group.checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 0.9em;
+            color: #444;
+        }
+        .form-group.checkbox-group input[type="checkbox"] {
+            width: auto; /* Không chiếm 100% */
+            margin-right: 5px;
+        }
+        .form-actions {
+            display: flex;
+            gap: 10px;
+            justify-content: flex-end; /* Nút Submit/Cancel về phía phải */
+            margin-top: 15px;
+        }
+        .form-actions button {
+            background-color: #8B0000;
+            color: white;
+            padding: 8px 15px;
+            border: none;
+            cursor: pointer;
+            border-radius: 3px;
+            font-size: 0.9em;
+        }
+        .form-actions button.cancel {
+            background-color: #ccc;
+            color: #333;
+        }
+
+
+        /* ================================================= */
+        /* RIGHT COLUMN (Events) */
+        /* ================================================= */
+        .right-column {
+            flex: 1; /* Chiếm 1 phần */
+            background-color: #222; /* Màu nền đen như ảnh */
+            padding: 15px;
+            color: white;
+        }
+        .right-column h2 {
+            color: white;
+            text-align: center;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #555;
+            margin-top: 0;
+            margin-bottom: 15px;
+            font-size: 1.5em;
+        }
+        .event-item {
+            position: relative;
+            margin-bottom: 20px;
+            border: 1px solid #444;
+            background-color: #333;
+            padding-bottom: 10px;
+            overflow: hidden; /* Quan trọng để cắt ảnh */
+        }
+        .event-item img {
+            width: 100%;
+            height: 120px; /* Chiều cao cố định cho ảnh sự kiện */
+            object-fit: cover; /* Đảm bảo ảnh đầy đủ mà không bị méo */
+            display: block;
+        }
+        .event-item h3 {
+            color: white;
+            font-size: 1.1em;
+            margin: 10px 0 5px 10px;
+        }
+        .event-item p {
+            font-size: 0.8em;
+            color: #ccc;
+            margin: 0 10px;
+            line-height: 1.4;
+        }
+        .event-item .read-more {
+            display: block;
+            text-align: right;
+            margin: 5px 10px 0;
+            color: #f0e6e6; /* Màu hồng nhạt */
+            text-decoration: none;
+            font-size: 0.75em;
+        }
+
+        /* Footer */
+        .footer {
+            margin-top: 20px;
+            background-color: #e0b0b0; /* Màu hồng nhạt */
+            border: 1px solid #d29d9d;
+            padding: 15px;
+            font-size: 0.9em;
+            color: #8B0000; /* Chữ màu đỏ sẫm */
+            text-align: center;
+            font-weight: bold;
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>EXAMPLE CAFE MENU</h1>
+        </header>
+
+        <nav class="top-nav">
+            <span class="home-icon"><i class="fas fa-home"></i></span>
+            <a href="#">STARTER</a>
+            <a href="#" class="active">MAIN COURSES</a>
+            <a href="#">DESSERTS</a>
+            <div class="search-bar">
+                <input type="text" placeholder="Search...">
+                <button>Go</button>
+            </div>
+        </nav>
+
+        <div class="content-area">
+            
+            <div class="left-menu">
+                <ul>
+                    <li><a href="#">Cafe Latte</a></li>
+                    <li><a href="#">Cappuccino</a></li>
+                    <li><a href="#">Donut Bliss</a></li>
+                    <li><a href="#">Ice-cream Cafe</a></li>
+                </ul>
+                <a href="#" class="order-button">Order Online</a>
+            </div>
+
+            <div class="center-content">
+                <h2 class="section-title">STARTER</h2> <div class="menu-list-container">
+                     <div class="oval-image"></div> <section class="menu-section">
+                        <h3>Starter</h3>
+                        <ul>
+                            <li>Classic Salad and Mushroom Grapjes (D) <span class="price">95k</span></li>
+                            <li>Grilled Calamari (L) <span class="price">110k</span></li>
+                            <li>**HONEY SOY CHICKEN KEBABS** (GF, L) <span class="price">120k</span></li>
+                            <li>Seafood Springroll (GF) <span class="price">120k</span></li>
+                        </ul>
+                        <a href="#" class="back-link">Back to List</a>
+                    </section>
+
+                    <h2 class="section-title" style="background-color: transparent; border: none; margin-top: 30px;">DESSERTS</h2> <section class="menu-section">
+                        <h3>Desserts</h3>
+                        <ul>
+                            <li>Lemon Sorbet (V) <span class="price">75k</span></li>
+                            <li>Chocolate Malt Pie (Phổ biến) <span class="price">90k</span></li>
+                            <li>Panna Cotta <span class="price">85k</span></li>
+                            <li>Selection of fine cheeses from Around the World <span class="price">140k</span></li>
+                        </ul>
+                        <a href="#" class="back-link">Back to List</a>
+                    </section>
+                </div>
+
+                <h2 class="section-title" style="background-color: #f0e6e6; border: 1px solid #c9a7a7;">INFORMATION / RESERVATION</h2> <div class="registration-form">
+                    <form>
+                        <div class="form-group">
+                            <div>
+                                <input type="text" placeholder="First Name">
+                            </div>
+                            <div>
+                                <input type="text" placeholder="Last Name">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <div>
+                                <input type="email" placeholder="Email">
+                            </div>
+                            <div>
+                                <input type="text" placeholder="Telephone">
+                            </div>
+                        </div>
+                         <div class="form-group">
+                            <div>
+                                <select>
+                                    <option>USA</option>
+                                    <option>Vietnam</option>
+                                    <option>Other</option>
+                                </select>
+                            </div>
+                            <div class="checkbox-group">
+                                <input type="checkbox" id="vietnamese" name="nationality">
+                                <label for="vietnamese">Vietnamese</label>
+                                <input type="checkbox" id="foreigner" name="nationality">
+                                <label for="foreigner">Foreigner</label>
+                            </div>
+                        </div>
+                        <div class="form-group full-width">
+                            <textarea placeholder="Comment" rows="3"></textarea>
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit">Submit</button>
+                            <button type="reset" class="cancel">Cancel</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <div class="right-column">
+                <h2>Events</h2>
+                <div class="event-item">
+                    <img src="./Hinhanh/ANTOI.jpg" alt="Regular Meeting">
+                    <h3>Regular Meetings</h3>
+                    <p>Host your regular team meetings or activities in the comfort of your own private room. Charge up on Kith's aromatic coffee and delectable dishes for that extra boost in your work! . <a href="#" class="read-more">Read more...</a></p>
+                </div>
+                <div class="event-item">
+                    <img src="./Hinhanh/SP.jpg" alt="Product Launches">
+                    <h3>Product Launches</h3>
+                    <p>Launch your product with us in a space that really fits its image. <a href="#" class="read-more">Read more...</a></p>
+                </div>
+                <div class="event-item">
+                    <img src="./Hinhanh/TIEC.jpg" alt="Private Parties">
+                    <h3>Private Parties</h3>
+                    <p>Celebrate your special occasions with our bespoke party packages. <a href="#" class="read-more">Read more...</a></p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer">
+            ABC Company © - 12345678 - abccoffee@gmail.com
+        </div>
+    </div>
+</body>
+</html>

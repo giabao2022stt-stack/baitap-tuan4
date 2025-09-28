@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Yoko's Kitchen</title>
+    <style>
+        body {
+            font-family: "Trebuchet MS", Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: #fff;
+            color: #333;
+        }
+
+        #container {
+            width: 960px;
+            margin: auto;
+        }
+
+        /* Header */
+        header {
+            background: url('./Hinhanh/background.png') repeat-x #999;
+            color: #fff;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+        }
+        header img {
+            height: 60px;
+            margin-right: 20px;
+        }
+        header h1 {
+            margin: 0;
+            font-size: 24px;
+        }
+        header p {
+            margin: 0;
+            font-size: 14px;
+            letter-spacing: 2px;
+        }
+
+        /* Navigation */
+        nav {
+            background: #444;
+        }
+        nav ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+        }
+        nav li {
+            margin: 0;
+        }
+        nav a {
+            display: block;
+            padding: 10px 20px;
+            color: #fff;
+            text-decoration: none;
+        }
+        nav a:hover, nav a.active {
+            background: #222;
+        }
+
+        /* Main layout */
+        section {
+            float: left;
+            width: 65%;
+            margin-top: 20px;
+        }
+        article {
+            display: flex;
+            margin-bottom: 20px;
+        }
+        article img {
+            width: 120px;
+            height: auto;
+            margin-right: 15px;
+            border: 1px solid #ccc;
+        }
+        article h2 {
+            margin: 0 0 5px 0;
+            font-size: 18px;
+            color: #333;
+        }
+        .highlight {
+            color: #c33;
+            font-weight: bold;
+        }
+
+        /* Sidebar */
+        aside {
+            float: right;
+            width: 30%;
+            margin-top: 20px;
+        }
+        aside h3 {
+            color: #c33;
+            border-bottom: 1px solid #ddd;
+            padding-bottom: 5px;
+            margin-top: 0;
+        }
+        aside ul {
+            list-style: none;
+            padding: 0;
+        }
+        aside li {
+            margin-bottom: 8px;
+        }
+        aside li a {
+            color: #c33;
+            text-decoration: none;
+        }
+        aside li a:hover {
+            text-decoration: underline;
+        }
+
+        /* Footer */
+        footer {
+            clear: both;
+            background: #ddd;
+            text-align: center;
+            padding: 10px;
+            margin-top: 20px;
+            font-size: 12px;
+            color: #555;
+        }
+    </style>
+</head>
+<body>
+    <div id="container">
+        <!-- Header -->
+        <header>
+            <img src="./Hinhanh/logo.png" alt="Logo">
+            <div>
+                <h1>YOKO’S KITCHEN</h1>
+                <p>JAPANESE COOKING CLASSES</p>
+            </div>
+        </header>
+
+        <!-- Navigation -->
+        <nav>
+            <ul>
+                <li><a href="#" class="active">home classes catering about contact</a></li>
+                <li><a href="#">classes</a></li>
+                <li><a href="#">catering</a></li>
+                <li><a href="#">about</a></li>
+                <li><a href="#">contact</a></li>
+            </ul>
+        </nav>
+
+        <!-- Main content -->
+        <section>
+            <article>
+                <img src="./Hinhanh/rau.jpg" alt="Bok Choi">
+                <div>
+                    <h2>Japanese Vegetarian</h2>
+                    <p><span class="highlight">Five week course in London</span></p>
+                    <p>A five week introduction to traditional Japanese vegetarian meals, teaching you a selection of rice and noodle dishes.</p>
+                </div>
+            </article>
+
+            <article>
+                <img src="./Hinhanh/teriyaki.jpg" alt="Teriyaki Sauce">
+                <div>
+                    <h2>Sauces Masterclass</h2>
+                    <p><span class="highlight">One day workshop</span></p>
+                    <p>An intensive one-day course looking at how to create the most delicious sauces for use in a range of Japanese cookery.</p>
+                </div>
+            </article>
+        </section>
+
+        <!-- Sidebar -->
+        <aside>
+            <section>
+                <h3>Popular Recipes</h3>
+                <ul>
+                    <li><a href="#">Yakitori (grilled chicken)</a></li>
+                    <li><a href="#">Tsukune (minced chicken patties)</a></li>
+                    <li><a href="#">Okonomiyaki (savory pancakes)</a></li>
+                    <li><a href="#">Mizutaki (chicken stew)</a></li>
+                </ul>
+            </section>
+
+            <section>
+                <h3>Contact</h3>
+                <p>Yoko’s Kitchen<br>
+                   27 Redchurch Street<br>
+                   Shoreditch<br>
+                   London E2 7DP</p>
+            </section>
+        </aside>
+
+        <!-- Footer -->
+        <footer>
+            <p>&copy; 2011 Yoko’s Kitchen</p>
+        </footer>
+    </div>
+</body>
+</html>

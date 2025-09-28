@@ -1,0 +1,55 @@
+body {
+    background: url("images/background.jpg") repeat;
+    color: #333;
+    font-family: Arial, sans-serif;
+}
+
+/* Tiêu đề */
+h2 {
+    padding-left: 10px;
+    font-size: 20px;
+    font-style: italic;
+    letter-spacing: 1px;
+    text-indent: 10px;
+    background: #006600;
+    color: white;
+}
+
+/* Heading nhỏ */
+h3 {
+    padding-left: 10px;
+    background: #cfc;
+}
+
+/* Footer */
+address {
+    text-align: center;
+    border-top: 1px solid #999;
+    padding-top: 10px;
+    clear: all;
+}
+
+/* Liên kết */
+a:link, a:visited {
+    color: #006600;
+    text-decoration: none;
+}
+a:hover, a:active {
+    color: red;
+    text-decoration: underline;
+}
+
+/* Cột liên kết */
+#links {
+    float: left;
+    width: 200px;
+    background: #eee;
+    padding: 10px;
+}
+
+/* Cột nội dung */
+#noidung {
+    margin-left: 220px;
+    padding-left: 10px;
+    border-left: 1px solid #999;
+}
